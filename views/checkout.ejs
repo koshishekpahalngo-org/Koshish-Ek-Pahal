@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment Terminal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: sans-serif; background: #f4f5f7; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .checkout-box { background: white; padding: 40px; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; max-width: 400px; width: 100%; }
+        .spinner { border: 4px solid rgba(0,0,0,0.1); width: 44px; height: 44px; border-radius: 50%; border-left-color: #c15c3d; animation: spin 1s linear infinite; margin: 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .btn { display: inline-block; padding: 12px 24px; background: #2e7d32; color: white; text-decoration: none; font-weight: bold; border-radius: 4px; margin-top: 20px; cursor: pointer; border: none; font-size: 1rem; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <div class="checkout-box" id="terminal-content">
+        <i class="fa-solid fa-shield-halved" style="font-size: 40px; color: #c15c3d;"></i>
+        <h2>Secure Gateway Checkout</h2>
+        <p style="color: #666;">Order Tracking ID: <strong><%= orderId %></strong></p>
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+        
+        <p style="font-size: 1.3rem; margin: 10px 0;">Amount to Clear: <strong style="color: #111;">₹<%= amount %></strong></p>
+        <p style="font-size: 1rem; color: #555; margin-bottom: 25px;">Payment Mode: <strong><%= paymentMethod.toUpperCase() %></strong></p>
+
+        <!-- Simulated Bank Gateway Box -->
+        <div style="background: #fff8f5; border: 1px dashed #c15c3d; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+            <p style="margin: 0 0 10px 0; font-size: 0.9rem; color: #c15c3d; font-weight: bold;"><i class="fa-solid fa-clock"></i> Awaiting Real Bank Clearance Confirmation...</p>
+            <div class="spinner"></div>
+        </div>
+
+        <!-- SIMULATOR BUTTON: This acts like the real gateway telling the server "Money has been received!" -->
+        <button onclick="triggerBankConfirmation('<%= orderId %>')" class="btn">Simulate Successful Money Clearance</button>
+    </div>
+
+    <script>
+        function triggerBankConfirmation(orderId) {
+            // Instantly transition view state to verifying loading page
+            document.getElementById('terminal-content').innerHTML = `
+                <div class="spinner" style="margin-top: 40px;"></div>
+                <h3 style="margin-top: 20px;">Verifying Institutional Bank Ledger...</h3>
+                <p style="color: #666; font-size: 0.95rem;">Checking if funds safely hit our account nodes.</p>
+            `;
+
+            // Wait 2 seconds to make it look realistic, then redirect to the verification endpoint
+            setTimeout(() => {
+                window.location.href = `/api/payment-confirm?orderId=${orderId}`;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

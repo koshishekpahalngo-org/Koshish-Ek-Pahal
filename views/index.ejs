@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOSHISH-EK PAHAL NGO | Comprehensive Grassroots Development</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome Icons for clean professional aesthetics -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo"><i class="fa-solid fa-hands-holding-child"></i> KOSHISH-EK PAHAL NGO</a>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about-page" class="nav-link">About Us</a></li>
+                <li><a href="#programs-page" class="nav-link">Our Programs</a></li>
+                <li><a href="#contact-page" class="nav-link">Join & Contact</a></li>
+                <li><a href="#donate-page" class="btn btn-nav">Donate Now</a></li>
+                <li><button id="dark-mode-toggle" aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- MAIN HOME LANDING VIEW                     -->
+    <!-- ========================================== -->
+    <main id="home" class="page-view active">
+        <header class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Together, We Create Change.</h1>
+                <p>KOSHISH-EK PAHAL NGO driving systematic change across rural communities through sustainable frameworks in healthcare, holistic education, farmers' security, structural labor protection, and cultural preservation.</p>
+                <div class="hero-ctas">
+                    <a href="#donate-page" class="btn btn-primary">Donate Safely</a>
+                    <a href="#contact-page" class="btn btn-secondary">Become a Volunteer</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="container text-center">
+            <div class="section-header">
+                <span>Core Vision Statement</span>
+                <h2>Dignity Through Equal Opportunity</h2>
+            </div>
+            <p class="lead-text">We believe long-term societal transition occurs when rural segments are equipped with structural awareness, formal protections, and baseline socio-economic support maps instead of transient charity models.</p>
+        </section>
+
+        <!-- Live Impact Metrics Counters -->
+        <section class="impact-section">
+            <div class="container grid-4">
+                <div class="counter-card">
+                    <h2 class="counter" data-target="10000">0</h2>
+                    <p>Lives Impacted</p>
+                </div>
+                <div class="counter-card">
+                    <h2 class="counter" data-target="500">0</h2>
+                    <p>Registered Volunteers</p>
+                </div>
+                <div class="counter-card">
+                    <h2 class="counter" data-target="150">0</h2>
+                    <p>Community Welfare Programs</p>
+                </div>
+                <div class="counter-card">
+                    <h2 class="counter" data-target="50">0</h2>
+                    <p>Villages Actively Reached</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Strategic Programs Snapshot Grid -->
+        <section class="container">
+            <div class="section-header">
+                <span>Welfare Pillars</span>
+                <h2>Key Focus Operations</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3><a href="#education-detail" class="view-trigger">Education Initiatives</a></h3>
+                    <p>Remediating literacy divides through learning camps, free textbooks distribution networks, and school readmit pipelines.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h3><a href="#healthcare-detail" class="view-trigger">Healthcare Frameworks</a></h3>
+                    <p>Deploying specialized periodic medical camps, primary diagnosis logs, and preventative health awareness camps.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+                    <h3><a href="#farmers-detail" class="view-trigger">Farmers Welfare Hub</a></h3>
+                    <p>Empowering agricultural workers with modern water storage designs, organic manure training, and crop market logs.</p>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="#programs-page" class="btn btn-primary">View All 8 Dynamic Programs</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- SEPARATE DEDICATED ABOUT PAGE VIEW          -->
+    <!-- ========================================== -->
+    <section id="about-page" class="page-view">
+        <div class="container">
+            <div class="section-header">
+                <span>Who We Are</span>
+                <h2>Institutional Mission & Vision</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-block">
+                    <h3>Our Mission</h3>
+                    <p>To transform lives through sustainable community initiatives, volunteer engagement, strategic partnerships, and humanitarian service by eliminating fundamental socioeconomic barriers blocking rural progression.</p>
+                </div>
+                <div class="about-block">
+                    <h3>Our Vision</h3>
+                    <p>To build a society where every individual lives with dignity, equal opportunity, and hope, establishing structurally resilient villages across our operational zones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- ALL PROGRAMS MASTER INDICES PAGE VIEW      -->
+    <!-- ========================================== -->
+    <section id="programs-page" class="page-view">
+        <!-- ========================================== -->
+<!-- INFINITE LOOPING AUTO-SCROLL GALLERY SECTION-->
+<!-- ========================================== -->
+<div class="gallery-marquee-container">
+    <div class="gallery-track">
+        <% if (galleryImages && galleryImages.length > 0) { %>
+            <!-- First set of images -->
+            <% galleryImages.forEach(function(img) { %>
+                <img src="/images/gallery/<%= img %>" alt="Gallery Photo" onclick="openLightbox(this.src)">
+            <% }); %>
+            <!-- Duplicate set of images (Mandatory for a seamless infinite loop visual link) -->
+            <% galleryImages.forEach(function(img) { %>
+                <img src="/images/gallery/<%= img %>" alt="Gallery Photo" onclick="openLightbox(this.src)">
+            <% }); %>
+        <% } else { %>
+            <p style="color: white; text-align: center; width: 100%; padding: 20px;">Drop photos into public/images/gallery to start display.</p>
+        <% } %>
+    </div>
+</div>
+
+<!-- LIGHTBOX MODAL OVERLAY (POPUP TARGET) -->
+<div id="galleryLightbox" class="lightbox-modal" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImg" class="lightbox-content" src="" alt="Enlarged View">
+</div>
+
+<!-- ========================================== -->
+<!-- STYLES & ANIMATION LOOPS (CSS)             -->
+<!-- ========================================== -->
+<style>
+    /* Continuous Banner Track Wrapper */
+    .gallery-marquee-container {
+        overflow: hidden;
+        white-space: nowrap;
+        background: #1a1a1a;
+        padding: 15px 0;
+        width: 100%;
+        box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+    }
+    
+    /* Horizontal movement mechanism */
+    .gallery-track {
+        display: flex;
+        width: max-content;
+        animation: scrollGalleryMarquee 60s linear infinite;
+    }
+    
+    /* Gallery Image Card Layouts */
+    .gallery-track img {
+        height: 160px;
+        width: auto;
+        object-fit: cover;
+        margin: 0 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        opacity: 0.45; /* Faded styling requested */
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    
+    /* Clear image and pop slightly forward on hover mouse tracks */
+    .gallery-track img:hover {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.03);
+    }
+    
+    /* Smooth linear tracking movement to the left */
+    @keyframes scrollGalleryMarquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    /* Lightbox Modal Popup Styles */
+    .lightbox-modal {
+        display: none;
+        position: fixed;
+        z-index: 99999; /* Force it on top of all application views */
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        justify-content: center; align-items: center;
+        backdrop-filter: blur(5px);
+    }
+    .lightbox-content {
+        max-width: 85%;
+        max-height: 85vh;
+        border-radius: 4px;
+        box-shadow: 0 0 25px rgba(255,255,255,0.1);
+        animation: zoomInPopup 0.25s ease-out;
+    }
+    .lightbox-close {
+        position: absolute; top: 25px; right: 35px;
+        color: #fff; font-size: 44px; font-weight: bold; cursor: pointer;
+        transition: color 0.2s;
+    }
+    .lightbox-close:hover { color: #c15c3d; }
+
+    @keyframes zoomInPopup {
+        from { transform: scale(0.9); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+</style>
+
+<!-- ========================================== -->
+<!-- LIGHTBOX POPUP CONTROLLER (JAVASCRIPT)     -->
+<!-- ========================================== -->
+<script>
+    function openLightbox(imageSrc) {
+        const modal = document.getElementById('galleryLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        lightboxImg.src = imageSrc;
+        modal.style.display = 'flex';
+    }
+
+    function closeLightbox() {
+        document.getElementById('galleryLightbox').style.display = 'none';
+    }
+</script>
+        <div class="container">
+            <div class="section-header">
+                <span>Action Map</span>
+                <h2>Explore Our Our Core Operational Pillars</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <h3><a href="#education-detail" class="view-trigger">Education</a></h3>
+                    <p>Click title to review extensive parameters tracking child learning upgrades, scholarship distribution, and resource data fields.</p>
+                </div>
+                <div class="card">
+                    <div class="fa-solid fa-heart-pulse card-icon"></div>
+                    <h3><a href="#healthcare-detail" class="view-trigger">Healthcare</a></h3>
+                    <p>Click title to inspect operational maps concerning medical checkups, essential supply lines, and maternal nutrition logs.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+                    <h3><a href="#farmers-detail" class="view-trigger">Farmers Welfare</a></h3>
+                    <p>Click title to view agro-skilling protocols, micro-irrigation system setups, and alternative harvest market integrations.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                    <h3><a href="#youth-detail" class="view-trigger">Youth Welfare & Sport Development</a></h3>
+                    <p>Click title to browse regional athletic infrastructures, talent identification loops, and youth mentorship platforms.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <h3><a href="#environment-detail" class="view-trigger">Environment Protection</a></h3>
+                    <p>Click title to study afforestation campaigns, plastic management frameworks, and rural water preservation blueprints.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+                    <h3><a href="#labour-detail" class="view-trigger">Labour Welfare</a></h3>
+                    <p>Click title to track workforce documentation registries, direct skill up-gradations, and workplace safety compliance logs.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3><a href="#legal-detail" class="view-trigger">Legal Aid</a></h3>
+                    <p>Click title to analyze public literacy legal camps, direct advice allocations, and structural documentation aid frameworks.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-palette"></i></div>
+                    <h3><a href="#art-detail" class="view-trigger">Art & Culture</a></h3>
+                    <p>Click title to observe local heritage revivals, preservation maps for performance forms, and rural artisan support avenues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- DEDICATED SUB-PAGES EXPANDED DEEP DIVES    -->
+    <!-- ========================================== -->
+    
+    <!-- 1. Education -->
+    <section id="education-detail" class="page-view">
+        <div class="container expanded-reading-block">
+            <a href="#programs-page" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to All Programs</a>
+            <h2>1. Holistic Education</h2>
+            <p class="tagline">Constructing permanent bridges across regional learning and systemic opportunity lines.</p>
+            <div class="full-text">
+                <p>At KOSHISH-EK PAHAL NGO, our educational blueprint targets systemic challenges that prevent rural children from reaching their academic potential. We understand that simple school infrastructure is insufficient if classroom content remains inaccessible or economically unviable for marginalized families. Our multi-tiered approach addresses foundational learning blocks, standard study resource availability, and structural drop-out prevention metrics.</p>
+                <p>We deploy mobile educational support units across remote regional borders. These units act as rapid learning support points where trained community teachers address learning gaps through child-centric pedagogical modules. Many students face persistent difficulties in reading comprehension and basic mathematics, which often leads to disinterest and eventual school dropout. By using adaptive visual frameworks and localized textbooks, our modules make complex topics engaging and accessible. We also track regular individual metrics to ensure student growth aligns with national curriculum standards.</p>
+                <p>Resource supply is another primary element of our work. Every quarter, our field staff carries out distributions of school learning sets, including textbooks, stationary kits, writing boards, and visual dictionaries. This removes the economic pressure from low-income parents who might otherwise withdraw their children from formal school settings due to minor resource costs. We also implement direct financial scholarship pipelines for girls from low-income backgrounds, ensuring their transition from primary tiers to secondary and senior secondary classrooms remains uninterrupted.</p>
+                <p>Furthermore, our team actively works with state schools to upgrade baseline learning facilities. We organize community advisory groups where parents, village heads, and administrative stakeholders design common tracking mechanisms to reduce student absenteeism. Through regular communication and household visits, our workers challenge deep-seated biases regarding child labor and gendered access to education. We turn the learning process into a shared public responsibility, building resilient academic ecosystems that empower the community's future leadership.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Healthcare -->
+    <section id="healthcare-detail" class="page-view">
+        <div class="container expanded-reading-block">
+            <a href="#programs-page" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to All Programs</a>
+            <h2>2. Comprehensive Healthcare</h2>
+            <p class="tagline">Bringing preventative medical access and clinical safety to vulnerable remote settlements.</p>
+            <div class="full-text">
+                <p>Rural communities face persistent challenges due to systemic healthcare inequities, including geographical isolation, an absence of local diagnostic facilities, and a lack of preventative health awareness. KOSHISH-EK PAHAL NGO addresses these gaps by organizing regular diagnostic operations, establishing emergency supply corridors, and running comprehensive preventative care workshops at the grassroots level.</p>
+                <p>Our core operational strength lies in our specialized mobile health camps, which bring certified medical officers, pediatric experts, and internal medicine specialists directly to remote villages. These camps provide access to vital diagnostic checks, including standard blood work, glucose indexing, blood pressure tracking, and nutritional deficiency scans. By diagnosing chronic conditions early, we help prevent minor ailments from developing into severe medical crises that can strain a family's financial stability. Patients receive free primary prescriptions, essential vitamin sets, and clean rehydration formulas directly at the point of care.</p>
+                <p>Maternal and child health care forms a vital focus line within our medical architecture. Our field workers run targeted nutrition tracking loops for pregnant women and young mothers across rural blocks, addressing widespread nutritional deficiencies like anemia. Through organized workshops, we provide clean iron supplementation kits, basic hygiene tutorials, and balanced dietary guidelines sourced from local produce. This systematic care model helps lower infant mortality metrics and supports healthy early-childhood development across our operational zones.</p>
+                <p>Additionally, we work to address structural water safety and sanitation practices within villages. We conduct clear hygiene awareness drives to educate communities on proper waste management, vector control methods, and water preservation techniques. Our team partners with local schools to set up clear sanitization stations, emphasizing regular handwashing and clean water handling habits among children. By addressing these fundamental environmental safety factors alongside direct clinical support, we create a resilient framework for long-term public health improvement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Farmers Welfare -->
+    <section id="farmers-detail" class="page-view">
+        <div class="container expanded-reading-block">
+            <a href="#programs-page" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to All Programs</a>
+            <h2>3. Farmers Welfare</h2>
+            <p class="tagline">Empowering agricultural communities with climate-resilient methods and market stability.</p>
+            <div class="full-text">
+                <p>Small-scale agricultural ecosystems face severe risks from shifting weather patterns, rising input costs, and lack of direct market access. KOSHISH-EK PAHAL NGO works directly with smallholder farmers to introduce sustainable techniques, optimize water resource management, and establish transparent economic channels that help protect household livelihoods from systemic market volatility.</p>
+                <p>We work to introduce climate-resilient farming practices through practical community training. Our field specialists establish local demonstration plots to teach low-water cultivation methods, natural composting techniques, and diverse crop rotation systems. These approaches reduce dependence on expensive chemical fertilizers, which can degrade soil health over time and increase long-term debt risks for farmers. By shifting focus toward organic soil management and native seed varieties, we help families restore local biodiversity while maintaining consistent crop yields.</p>
+                <p>Water resource optimization forms another critical pillar of our agricultural support programs. We help communities design and implement simple micro-irrigation systems, rainwater collection setups, and groundwater recharge structures. These systems ensure that small agricultural fields retain reliable moisture access even during extended dry spells, reducing dependence on erratic seasonal rainfall. We also conduct regular soil health tests to help farmers adjust nutrient allocations precisely, avoiding resource waste and maximizing seasonal output metrics.</p>
+                <p>Furthermore, we work to eliminate unfair intermediary loops that lower profit margins for small producers. Our team conducts regular training workshops on post-harvest handling, clean storage methods, and basic digital market tools, enabling farmers to negotiate more effectively. By connecting farming groups directly with urban distribution networks and corporate social responsibility procurement channels, we ensure fair returns for their harvests. This comprehensive approach transforms vulnerable farming operations into stable, self-sustaining businesses that drive regional economic resilience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Youth Welfare & Sport Development -->
+    <section id="youth-detail" class="page-view">
+        <div class="container expanded-reading-block">
+            <a href="#programs-page" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to All Programs</a>
+            <h2>4. Youth Welfare & Sport Development</h2>
+            <p class="tagline">Nurturing rural athletic talent and building constructive community leadership tracks.</p>
+            <div class="full-text">
+                <p>Young people in rural communities often face limited career pathways, a lack of local recreational infrastructure, and constructive mentorship avenues. KOSHISH-EK PAHAL NGO believes that structured sports development and youth welfare programs provide powerful tools for personal growth, community integration, and building long-term career resilience.</p>
+                <p>We work to identify and support athletic talent by organizing regular sports meets, regional tournaments, and focused training camps in disciplines like athletics, kabaddi, wrestling, and football. Many young people display natural physical aptitudes but lack access to basic equipment, proper coaching, and formal competitive pathways. Our organization bridges this gap by providing high-quality training gear, balanced nutritional advice, and guidance from certified fitness coaches. By creating structured pathways to state and national sports selections, we open new avenues for higher education and professional employment for rural youth.</p>
+                <p>Alongside physical training, our youth centers serve as accessible spaces for skill development, digital literacy training, and career counseling. We conduct interactive workshops on leadership, collaborative problem-solving, and professional communication to prepare young citizens for modern employment opportunities. Our mentors help young people discover vocational training paths, competitive exam preparation strategies, and entrepreneurship opportunities, encouraging them to drive positive change within their hometowns.</p>
+                <p>Furthermore, our sports programs emphasize community cohesion, inclusion, and positive social values. We actively encourage girls to participate in our athletic and leadership camps, helping to challenge traditional gender norms and build confidence. By channeling youth energy into structured sports and civic participation, we help reduce substance abuse risks and foster communal harmony. This balanced focus on physical development and life skills builds strong, capable young leaders ready to contribute to a more equitable society.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Environment Protection -->
+    <section id="environment-detail" class="page-view">
+        <div class="container expanded-reading-block">
+            <a href="#programs-page" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to All Programs</a>
+            <h2>5. Environment Protection</h2>
+            <p class="tagline">Restoring regional eco-balance through afforestation and waste management frameworks.</p>
+            <div class="full-text">
+                <p>Environmental degradation, soil erosion, and mismanaged plastic waste pose direct threats to rural public health and long-term agricultural sustainability. KOSHISH-EK PAHAL NGO implements comprehensive environmental restoration strategies based on active local participation, sustainable resource stewardship, and practical ecological education.</p>
+                <p>Our core environmental work centers around organized afforestation and native tree-plantation campaigns across rural commons, school boundaries, and degraded lands. We carefully select resilient native species—such as Neem, Peepal, and Shisham—that support local wildlife, help rebuild groundwater reserves, and prevent topsoil erosion during monsoon seasons. Rather than just planting trees, we engage village youth groups to share long-term care responsibilities, ensuring high survival rates for saplings and fostering a shared sense of environmental stewardship across generations.</p>
+                <p>Waste management presents another key area of intervention. Our team designs and implements practical plastic aggregation frameworks and solid waste segregation systems within target villages. We organize regular clean-up drives and set up dedicated community recycling bins to prevent open plastic burning, which releases toxic pollutants into local air and soil. Through clean, interactive community workshops, we educate families on the long-term hazards of microplastics and introduce reusable, sustainable alternatives made by local artisan groups.</p>
+                <p>Additionally, we work to protect vital community water sources, such as village ponds and open wells, from agricultural runoff and direct waste pollution. We help build simple natural filtration buffers using gravel and native grasses around water margins to preserve clean water quality. By combining these practical ecosystem preservation methods with eco-workshops in local schools, we help communities build effective defenses against climate challenges and safeguard their natural resources for future generations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Labour Welfare -->
+    <section id="labour-detail" class="page-view">
+        <div class="container expanded-reading-block">
+            <a href="#programs-page" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to All Programs</a>
+            <h2>6. Labour Welfare</h2>
+            <p class="tagline">Securing workplace dignity, safety standards, and welfare registration for unorganized workers.</p>
+            <div class="full-text">
+                <p>Workers in unorganized sectors often face precarious employment conditions, variable wages, and a lack of workplace safety protections. KOSHISH-EK PAHAL NGO dedicatedly stands up for the rights of construction workers, brick-kiln laborers, and seasonal unorganized workers by helping them access statutory registrations, running workplace safety workshops, and providing skill upgradation paths.</p>
+                <p>A central challenge for unorganized laborers is their exclusion from essential state welfare schemes due to lack of official documentation and complex registration processes. Our field staff addresses this by operating regular enrollment desks in labor communities, assisting workers in securing state identity cards, insurance registrations, and pension enrollments. These steps provide crucial security nets, ensuring families gain access to healthcare support, maternity coverage, and educational stipends for their children during challenging periods.</p>
+                <p>Workplace health and physical safety form another core pillar of our labor welfare programs. We conduct practical onsite safety sessions at construction areas and small manufacturing units, distributing essential personal protective equipment like helmets, safety gloves, and high-visibility jackets. Our training modules educate workers on safe weight-handling practices, basic hazard identification, and primary emergency response steps, significantly reducing preventable workplace injuries.</p>
+                <p>Additionally, we provide accessible evening skill upgradation courses at our community hubs to help workers break out of low-wage cycles. These programs offer practical training in modern building techniques, plumbing, machinery maintenance, and electrical wiring, enabling laborers to transition toward stable, higher-paying technical roles. By combining immediate safety support with long-term skill development, we empower unorganized workers to achieve enduring economic security and workplace dignity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Legal Aid -->
+    <section id="legal-detail" class="page-view">
+        <div class="container expanded-reading-block">
+            <a href="#programs-page" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to All Programs</a>
+            <h2>7. Legal Aid</h2>
+            <p class="tagline">Empowering citizens with legal literacy and accessible counsel support pathways.</p>
+            <div class="full-text">
+                <p>A lack of basic legal awareness often prevents vulnerable rural communities from accessing their constitutional rights, resolving land matters fairly, or protecting themselves from fraud. KOSHISH-EK PAHAL NGO operates dedicated legal awareness camps, offers free legal consultation routes, and assists citizens with the documentation required to navigate legal administrative frameworks confidently.</p>
+                <p>Our legal aid camps bring qualified lawyers and paralegal volunteers directly into village centers to demystify complex statutory codes. We present essential legal concepts in clear, local languages, focusing on areas like consumer protection, domestic protection laws, property inheritances, and right-to-information procedures. By teaching citizens how to document agreements clearly and read official paperwork carefully, we significantly lower their vulnerability to predatory financial contracts and unfair employment arrangements.</p>
+                <p>A major focus of our legal service framework involves helping citizens secure basic identity documents, including Aadhaar updates, voter cards, and ration documents. Without these official verifications, families find themselves excluded from vital state welfare allocations and legal protections. Our team guides applicants step-by-step through complex bureaucratic processes, ensuring their documentation stands up to official scrutiny and safeguards their civil access options.</p>
+                <p>Furthermore, we promote simple, alternative dispute resolution methods to help resolve family or neighborhood disagreements amicably without the burden of expensive, protracted court processes. When formal court proceedings become unavoidable, we connect qualifying low-income individuals with pro-bono legal counsel networks to secure fair courtroom representation. This comprehensive approach helps bridge systemic justice divides, transforming basic legal protections from distant theories into real, accessible safeguards for every citizen.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Art & Culture -->
+    <section id="art-detail" class="page-view">
+        <div class="container expanded-reading-block">
+            <a href="#programs-page" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to All Programs</a>
+            <h2>8. Art & Culture</h2>
+            <p class="tagline">Reviving native folk heritage forms and building sustainable rural artisan markets.</p>
+            <div class="full-text">
+                <p>Rapid modernization and changing economic patterns can often sideline unique rural heritage forms, folk performance traditions, and traditional artisan crafts. KOSHISH-EK PAHAL NGO believes that preserving regional art and culture is vital for maintaining community identity and creating unique, sustainable livelihood opportunities for local creators.</p>
+                <p>We work to document and preserve endangered folk music, traditional dance styles, and oral storytelling heritages unique to regional blocks. Our organization establishes cultural community spaces where elder masters train youth groups in native musical instruments and performance styles, preventing these unique art forms from fading away. By organizing cultural showcase festivals, we bring vibrant regional performance traditions to wider audiences, building renewed community pride among younger generations.</p>
+                <p>Alongside performance arts, we support traditional rural craftspeople, including weavers, potters, and traditional embroidery artisans, who face intense competition from mass-manufactured goods. Our team runs focused workshops to help artisans blend time-honored techniques with contemporary design styles, creating products that appeal to modern markets. We provide training in product photography, quality management, and basic online selling tools, empowering craft groups to manage their business operations independently.</p>
+                <p>Furthermore, we establish fair trade market connections by linking rural artisan clusters directly with urban art exhibitions and sustainable e-commerce portals. This ensures that creators receive fair compensation for their work without losing margins to exploitative middle channels. By transforming traditional cultural skills into viable income sources, we protect diverse artistic expressions and provide rural families with reliable alternative livelihoods rooted in their rich heritage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SEPARATE DEDICATED DONATION PORTAL VIEW     -->
+    <!-- ========================================== -->
+    <section id="donate-page" class="page-view">
+        <div class="container">
+            <div class="section-header">
+                <span>Support Our Action</span>
+                <h2>Secure Institutional Giving</h2>
+            </div>
+            
+            <div class="donation-card" style="text-align: center; max-width: 550px; margin: 0 auto; padding: 40px 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-radius: 8px; background: #ffffff;">
+                
+                <!-- 1. Inspiring Donation Saying -->
+                <div class="donation-saying" style="margin-bottom: 30px;">
+                    <i class="fa-solid fa-quote-left" style="font-size: 1.5rem; color: var(--accent-terracotta); opacity: 0.3; display: block; margin-bottom: 10px;"></i>
+                    <p style="font-size: 1.15rem; line-height: 1.6; font-style: italic; color: var(--primary-brown); font-weight: 600; padding: 0 15px; margin: 0;">
+                        "No act of kindness, no matter how small, is ever wasted. Your contribution directly fuels our ground-level missions to change lives."
+                    </p>
+                </div>
+
+                <!-- 2. Institutional Bank Details Card (Placed After Saying & Before QR) -->
+                <div class="bank-details-container" style="background: var(--bg-beige-dark, #fcfbfa); border-left: 4px solid var(--accent-terracotta); padding: 22px; margin-bottom: 30px; border-radius: 4px; text-align: left;">
+                    <h3 style="color: var(--primary-brown); font-size: 1.05rem; margin: 0 0 14px 0; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; font-weight: 700;">
+                        <i class="fa-solid fa-building-columns" style="color: var(--accent-terracotta);"></i> Direct Bank Transfer (NEFT / IMPS / RTGS)
+                    </h3>
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 10px; font-size: 0.95rem;">
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 6px;">
+                            <span style="font-weight: 700; color: var(--text-muted, #666);">Account Name:</span>
+                            <span style="font-weight: 600; color: var(--text-black, #111);">KOSHISH-EK PAHAL NGO</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 6px;">
+                            <span style="font-weight: 700; color: var(--text-muted, #666);">Account Number:</span>
+                            <span style="font-weight: 700; color: var(--primary-brown); letter-spacing: 0.5px;">2258225955</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding-bottom: 4px;">
+                            <span style="font-weight: 700; color: var(--text-muted, #666);">IFSC Code:</span>
+                            <span style="font-weight: 700; color: var(--primary-brown); letter-spacing: 0.5px;">UJVN0002258</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. UPI QR Code Payment Container -->
+                <div class="qr-container" style="background: var(--bg-beige-dark, #fcfbfa); border: 2px dashed rgba(193, 92, 61, 0.2); padding: 25px; border-radius: 6px; display: inline-block; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.02); width: 100%; box-sizing: border-box;">
+                    <p style="font-weight: 700; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 15px 0; color: var(--text-black, #111);">
+                        <i class="fa-solid fa-qrcode" style="color: var(--accent-terracotta);"></i> Or Scan via Any UPI App
+                    </p>
+                    
+                    <!-- QR IMAGE: Pulls from public/images/ngo-upi-qr.png -->
+                    <img src="/images/ngo-upi-qr.png" alt="NGO Payment QR Code" style="width: 200px; height: 200px; display: block; margin: 0 auto; border: 4px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-radius: 4px;" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=yourngo@bank&pn=Koshish-EkPahal';">
+                    
+                    <p class="small-text" style="margin: 15px 0 0 0; font-weight: 600; color: var(--text-muted, #666); font-size: 0.85rem;">
+                        BHIM, Paytm, Google Pay, PhonePe, or Banking Apps
+                    </p>
+                </div>
+
+                <!-- 4. Warm Thank You Note -->
+                <div class="thank-you-note" style="border-top: 1px solid rgba(0,0,0,0.06); padding-top: 25px;">
+                    <h4 style="color: #2e7d32; font-size: 1.2rem; margin: 0 0 8px 0; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        <i class="fa-solid fa-heart"></i> Heartfelt Thank You!
+                    </h4>
+                    <p style="font-size: 0.95rem; line-height: 1.5; color: var(--text-muted, #666); margin: 0;">
+                        We are deeply grateful for your support. Your generosity empowers **KOSHISH-EK PAHAL NGO** to continue providing essential education, healthcare infrastructure, and immediate relief to vulnerable community nodes.
+                    </p>
+                </div>
+
+                <!-- Secure Point Subtext -->
+                <div style="margin-top: 25px; color: var(--text-muted, #666); font-size: 0.8rem;" class="small-text">
+                    <i class="fa-solid fa-shield-halved" style="color: #2e7d32;"></i> Verified secure donation endpoint.
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========================================== -->
+    <!-- JOINING & CONTACT PAGE VIEW -->
+    <!-- ========================================== -->
+    <section id="contact-page" class="page-view">
+        <div class="container">
+            <div class="section-header">
+                <span>Enrollment & Communications Desk</span>
+                <h2>Official Registration & Contact Portal</h2>
+            </div>
+            
+            <!-- Government Form with integrated photo1.png Logo -->
+            <!-- Government Style Form Header with Local Desktop Image -->
+<div class="gov-form-header">
+    <!-- Points directly to the file sitting right next to your index.html file -->
+    <img src="form-logo.png" 
+         alt="KOSHISH-EK PAHAL NGO Official Seal Logo" 
+         class="gov-seal" 
+         style="width: 85px; height: 85px; object-fit: contain; border-radius: 4px;">
+    <div>
+        <h2>KOSHISH-EK PAHAL NGO</h2>
+        <p class="gov-subtext">APPLICATION FORM FOR CIVIL SOCIETY VOLUNTEER & MEMBERSHIP INDUCTION</p>
+        <p class="gov-subtext-small">Registered Under Public Charitable Trust Acts | Operations Command Base: Haryana, India</p>
+    </div>
+</div>                
+<form class="gov-structured-form" action="/api/apply" method="POST" enctype="multipart/form-data">
+                    
+                    <div class="gov-form-section-title">SECTION I: PERSONAL DETAILS / व्यक्तिगत विवरण</div>
+                    
+                    <div class="gov-form-row">
+                        <div class="gov-input-block">
+                            <label class="gov-label">Full Name (As per Aadhaar Card) <span class="req">*</span></label>
+                            <input type="text" class="gov-input" name="fullName" placeholder="FIRST NAME / MIDDLE NAME / SURNAME">
+                        </div>
+                        <div class="gov-input-block">
+                            <label class="gov-label">Date of Birth <span class="req">*</span></label>
+<input type="date" name="dob" class="gov-input">
+                        </div>
+                    </div>
+
+                    <div class="gov-form-row">
+                        <div class="gov-input-block">
+                            <label class="gov-label">Email Address <span class="req">*</span></label>
+                            <input type="email" class="gov-input" name="email" placeholder="...">
+                        </div>
+                        <div class="gov-input-block">
+                            <label class="gov-label">Primary Mobile Number..(Only 10 digits)(WhatsApp Connected) <span class="req">*</span></label>
+<input type="tel" class="gov-input" name="phone" placeholder="...">
+                        </div>
+                    </div>
+
+                    <div class="gov-form-section-title">SECTION II: ADDRESS & IDENTITY VERIFICATION / पता और पहचान विवरण</div>
+                    
+                    <div class="gov-form-row full-width">
+                        <div class="gov-input-block">
+                            <label class="gov-label">Permanent Residential Address <span class="req">*</span></label>
+<input type="text" class="gov-input" name="address" placeholder="...">                        </div>
+                    </div>
+
+                    <div class="gov-form-row">
+                        <div class="gov-input-block">
+                            <label class="gov-label">Tehsil / Sub-District <span class="req">*</span></label>
+                            <input type="text" name="tehsil" class="gov-input" placeholder="e.g., Bawanikhera">
+                        </div>
+                        <div class="gov-input-block">
+                            <label class="gov-label">District <span class="req">*</span></label>
+                            <input type="text" name="district" class="gov-input" placeholder="e.g., Bhiwani">
+                        </div>
+                    </div>
+
+                    <div class="gov-form-row">
+                        <div class="gov-input-block">
+                            <label class="gov-label">State <span class="req">*</span></label>
+                            <input type="text" name="state" class="gov-input" placeholder="e.g., Haryana">
+                        </div>
+                        <div class="gov-input-block">
+                            <label class="gov-label">Upload Aadhaar Card Document (PDF/JPG) <span class="req">*</span></label>
+<input type="file" class="gov-input" name="aadhaarCard" required>                            <span class="gov-help-text">Max limit size 5MB. Clear flat copy required.</span>
+                        </div>
+                    </div>
+
+                    <div class="gov-form-section-title">SECTION III: OFFICIAL DECLARATION / आधिकारिक घोषणा</div>
+                    <div class="gov-declaration-box">
+                        <label class="gov-checkbox-container">
+                            <input type="checkbox">
+                            <span class="checkmark-label">I hereby solemnly declare that all statutory documentation references, uploaded identification files, and residential address information supplied above are completely authentic. I commit to maintaining organizational trust guidelines, local operational integrity rules, and structural non-profit ethics during my service loops with KOSHISH-EK PAHAL NGO.</span>
+                        </label>
+                    </div>
+
+                    <div style="text-align: right; margin-top: 25px;">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-file-signature"></i> Process Official Application</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Contact Information Panels -->
+            <div class="office-contact-panel">
+                <div class="contact-info">
+                    <h3>Registered Office Context</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> H.N.729, VPO Sui, Teh. Bawanikhera, District Bhiwani, Haryana, India</p>
+                    <p><i class="fa-solid fa-phone"></i> +91 99912 22275</p>
+                    <p><i class="fa-solid fa-envelope"></i> koshishekpahalngo@gmail.com</p>
+                    <p><i class="fa-brand fa-whatsapp"></i> WhatsApp Desk Support: +91 99912 22275</p>
+                    
+                    <!-- Modern Social Links Block -->
+                    <div class="social-links-container">
+                        <span class="social-title-tag">Follow Our Activity Loops:</span>
+                        <div class="social-icon-row">
+                            <a href="https://www.facebook.com/share/17uQSAs8f3/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Profile"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/koshish_ek_pahal?igsh=MTYzeThxd3Q0N211MQ==" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://x.com/Koshish_EkPahal" target="_blank" rel="noopener noreferrer" aria-label="X Twitter Profile"><i class="fa-brands fa-x-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GLOBAL FOOTER -->
+    <footer class="footer">
+        <div class="container grid-3">
+            <div>
+                <h4>KOSHISH-EK PAHAL NGO</h4>
+                <p>Driving professional grassroots transformation through measurable economic independence, health accessibility metrics, and statutory transparency systems.</p>
+            </div>
+            <div>
+                <h4>Navigation Indexes</h4>
+                <ul class="footer-links">
+                    <li><a href="#about-page">About Core Vision</a></li>
+                    <li><a href="#programs-page">Operational Frameworks</a></li>
+                    <li><a href="#transparency-page">Compliance Documentation</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Statutory Disclosures</h4>
+                <p class="small-text">Registered Office: H.N.729, VPO Sui, Teh. Bawanikhera, District Bhiwani, Haryana.</p>
+                <p class="small-text" style="margin-top: 15px;">&copy; 2026 KOSHISH-EK PAHAL NGO. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Integrated WhatsApp Floating Shortcut Link -->
+    <a href="https://wa.me/919991222275" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hook Link">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+<link rel="stylesheet" href="/style.css">
+<!-- <script src="/script.js"></script> -->
+</body>
+</html>
