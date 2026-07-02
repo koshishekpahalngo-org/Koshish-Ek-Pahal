@@ -167,7 +167,48 @@ app.get('/api/payment-confirm', (req, res) => {
         res.status(404).send("Transaction clearance identification error. Record mismatch.");
     }
 });
+// GET: Secure Administration Overview Portal
+app.get('/admin/dashboard', async (req, res) => {
+    try {
+        // Pulls all submissions saved in your MongoDB cluster
+        const allApplications = await Application.find().sort({ submittedAt: -1 });
+        
+        let tableRows = allApplications.map(app => `
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 12px;">${app.fullName}</td>
+                <td style="padding: 12px;">${app.phone}</td>
+                <td style="padding: 12px;">${app.email}</td>
+                <td style="padding: 12px;">${app.tehsil}, ${app.district}, ${app.state}</td>
+                <td style="padding: 12px;">
+                    <a href="/uploads/${app.documentPath}" target="_blank" style="background: #c15c3d; color: white; padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 0.9rem;">View Document</a>
+                </td>
+            </tr>
+        `).join('');
 
+        res.send(`
+            <div style="font-family: sans-serif; max-width: 1200px; margin: 5px auto; padding: 20px;">
+                <h1 style="color: #333;">NGO Application Submissions Dashboard</h1>
+                <p>Total Saved Records in Cloud: <strong>${allApplications.length}</strong></p>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 20px; text-align: left; box-shadow: 0 0 10px rgba(0,0,0,0.05);">
+                    <thead style="background: #f5f5f5;">
+                        <tr>
+                            <th style="padding: 12px;">Applicant Name</th>
+                            <th style="padding: 12px;">Phone No.</th>
+                            <th style="padding: 12px;">Email</th>
+                            <th style="padding: 12px;">Location Address</th>
+                            <th style="padding: 12px;">Action Node</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tableRows || '<tr><td colspan="5" style="padding: 20px; text-align: center; color: #999;">No registration logs discovered in database clusters yet.</td></tr>'}
+                    </tbody>
+                </table>
+            </div>
+        `);
+    } catch (err) {
+        res.status(500).send("Error reading application logs from database cluster.");
+    }
+});
 // ==========================================
 // 4. MAIN WORKSPACE RUNTIME LIFT
 // ==========================================
