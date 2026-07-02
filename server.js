@@ -14,6 +14,7 @@ app.set('views', path.join(__dirname, 'views'));
 
 // Serve static assets out of the public folder
 app.use(express.static(path.join(__dirname, 'public')));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // URL & JSON Parsers: Crucial for parsing text fields out of HTML form submissions
 app.use(express.json());
